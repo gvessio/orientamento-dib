@@ -5,11 +5,11 @@
       <img class="institution-logo" src="{{ "images/logo-uniba.svg" | relURL }}" alt="Università degli Studi di Bari Aldo Moro" width="734" height="218">
     </a>
     <nav class="main-nav" aria-label="Navigazione principale">
-      <a href="#attivita">Attività</a><a href="#sportello">Sportello online</a><a href="#idee">Quattro idee</a><a href="#dipartimento">Il Dipartimento</a><a class="nav-contact" href="#contatti">Per le scuole <span aria-hidden="true">↗</span></a>
+      <a href="#attivita">Attività</a><a href="#sportello">Sportello online</a><a href="#idee">Quattro idee</a><a href="#dipartimento">Il Dipartimento</a><a href="#galleria">Galleria</a><a class="nav-contact" href="#contatti">Per le scuole <span aria-hidden="true">↗</span></a>
     </nav>
     <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Apri il menu"><span></span><span></span><span></span></button>
   </div>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Navigazione mobile" hidden><a href="#attivita">Attività</a><a href="#sportello">Sportello online</a><a href="#idee">Quattro idee</a><a href="#dipartimento">Il Dipartimento</a><a href="#contatti">Per le scuole</a></nav>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Navigazione mobile" hidden><a href="#attivita">Attività</a><a href="#sportello">Sportello online</a><a href="#idee">Quattro idee</a><a href="#dipartimento">Il Dipartimento</a><a href="#galleria">Galleria</a><a href="#contatti">Per le scuole</a></nav>
 </header>
 <main id="contenuto">
   <section class="hero" aria-labelledby="hero-title">
@@ -65,7 +65,31 @@
     <article class="idea"><span class="idea-num">04 /</span><h3>L'università costruisce una forma mentis.</h3><p>Studiare all'università non significa soltanto acquisire conoscenze specialistiche, ma sviluppare autonomia, metodo, spirito critico e capacità di affrontare problemi nuovi. Vivere l'università significa anche incontrare persone, confrontarsi con idee e prospettive diverse, stringere amicizie e crescere insieme. Un'esperienza di formazione umana e intellettuale che va ben oltre il percorso di studi.</p></article>
   </div></div></section>
   <section id="dipartimento" class="section department"><div class="container department-grid"><div><p class="eyebrow"><span class="eyebrow-rule"></span> 04 / IL DIPARTIMENTO</p><h2>Un luogo in cui<br><em>imparare a pensare.</em></h2></div><div class="department-copy"><p>Al Dipartimento di Informatica dell'Università degli Studi di Bari Aldo Moro, didattica e ricerca si incontrano. Studentesse e studenti entrano in una comunità scientifica che esplora le tecnologie digitali e il loro impatto sulla società.</p><p>Per programmi, corsi di laurea, requisiti e informazioni amministrative, il riferimento resta il sito istituzionale del Dipartimento.</p><a class="button button-outline" href="https://www.uniba.it/it/ricerca/dipartimenti/informatica" target="_blank" rel="noopener">Visita il sito del DIB <span aria-hidden="true">↗</span></a></div></div></section>
-  <section id="contatti" class="section contact"><div class="container contact-grid"><div><p class="eyebrow light"><span class="eyebrow-rule"></span> 05 / CONTATTI</p><h2>Costruiamo insieme<br><em>un'esperienza.</em></h2><p>Per organizzare attività di orientamento con la tua scuola, contatta il referente dipartimentale. Per richiedere un colloquio individuale online, contatta il referente amministrativo. Le modalità e gli appuntamenti saranno concordati in base alle disponibilità.</p></div><div class="contact-panel"><div class="contact-person"><span class="contact-label">REFERENTE DIPARTIMENTALE PER L'ORIENTAMENTO</span><h3>{{ site.Params.contactName }}</h3><a class="contact-mail" href="mailto:{{ site.Params.contactEmail }}">{{ site.Params.contactEmail }}</a></div><div class="contact-person"><span class="contact-label">REFERENTE AMMINISTRATIVO</span><h3>Barbara Lupelli</h3><a class="contact-mail" href="mailto:barbara.lupelli@uniba.it">barbara.lupelli@uniba.it</a></div><div class="contact-tip">Per le attività scolastiche, indica istituto, classe, numero indicativo di partecipanti e iniziativa di interesse. Per lo sportello online, scrivi al referente amministrativo e specifica che desideri un colloquio individuale.</div></div></div></section>
+  <section id="galleria" class="section gallery" aria-labelledby="gallery-title">
+    <style>
+      .gallery{padding:48px 0;background:var(--pale)}
+      .gallery .eyebrow{margin-bottom:20px}
+      .gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+      .gallery-photo{display:block;overflow:hidden;border:1px solid var(--border);border-radius:8px;aspect-ratio:4/3;background:#fff;cursor:zoom-in}
+      .gallery-photo img{display:block;width:100%;height:100%;object-fit:cover}
+      @media(min-width:701px){.main-nav{gap:clamp(10px,1.5vw,24px)}.main-nav a{white-space:nowrap}}
+      @media(min-width:701px) and (max-width:950px){.main-nav{font-size:12px;gap:10px}.main-nav .nav-contact{padding:8px}.header-row{gap:10px}}
+      @media(max-width:1000px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      @media(max-width:700px){.gallery{padding:36px 0}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+    </style>
+    <div class="container">
+      <h2 id="gallery-title" class="eyebrow" style="font-family:inherit;letter-spacing:.13em"><span class="eyebrow-rule"></span> 05 / GALLERIA</h2>
+      <div class="gallery-grid">
+        {{ range readDir "static/images/gallery" }}
+          {{ if and (not .IsDir) (in (slice ".jpg" ".jpeg" ".png" ".webp" ".avif") (lower (path.Ext .Name))) }}
+            {{ $url := printf "images/gallery/%s" .Name | relURL }}
+            <a class="gallery-photo" href="{{ $url }}" target="_blank" rel="noopener" aria-label="Apri fotografia {{ .Name }}"><img src="{{ $url }}" alt="Fotografia delle attività di orientamento" loading="lazy" decoding="async"></a>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  <section id="contatti" class="section contact"><div class="container contact-grid"><div><p class="eyebrow light"><span class="eyebrow-rule"></span> 06 / CONTATTI</p><h2>Costruiamo insieme<br><em>un'esperienza.</em></h2><p>Per organizzare attività di orientamento con la tua scuola, contatta il referente dipartimentale. Per richiedere un colloquio individuale online, contatta il referente amministrativo. Le modalità e gli appuntamenti saranno concordati in base alle disponibilità.</p></div><div class="contact-panel"><div class="contact-person"><span class="contact-label">REFERENTE DIPARTIMENTALE PER L'ORIENTAMENTO</span><h3>{{ site.Params.contactName }}</h3><a class="contact-mail" href="mailto:{{ site.Params.contactEmail }}">{{ site.Params.contactEmail }}</a></div><div class="contact-person"><span class="contact-label">REFERENTE AMMINISTRATIVO</span><h3>Barbara Lupelli</h3><a class="contact-mail" href="mailto:barbara.lupelli@uniba.it">barbara.lupelli@uniba.it</a></div><div class="contact-tip">Per le attività scolastiche, indica istituto, classe, numero indicativo di partecipanti e iniziativa di interesse. Per lo sportello online, scrivi al referente amministrativo e specifica che desideri un colloquio individuale.</div></div></div></section>
 </main>
 <footer class="footer"><div class="container footer-grid"><div><strong>Università degli Studi di Bari Aldo Moro</strong><span>Dipartimento di Informatica · Orientamento per le scuole</span></div><div><a href="https://www.uniba.it/it/ricerca/dipartimenti/informatica" target="_blank" rel="noopener">Dipartimento di Informatica ↗</a><a href="https://www.uniba.it/" target="_blank" rel="noopener">Portale UniBa ↗</a></div></div><div class="container footer-bottom"><a href="#contenuto">Torna su ↑</a></div></footer>
 {{ end }}
