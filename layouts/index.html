@@ -70,23 +70,49 @@
       .gallery{padding:48px 0;background:var(--pale)}
       .gallery .eyebrow{margin-bottom:20px}
       .gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-      .gallery-photo{display:block;overflow:hidden;border:1px solid var(--border);border-radius:8px;aspect-ratio:4/3;background:#fff;cursor:zoom-in}
+      .gallery-photo{display:block;width:100%;padding:0;overflow:hidden;border:1px solid var(--border);border-radius:8px;aspect-ratio:4/3;background:#fff;cursor:zoom-in}
       .gallery-photo img{display:block;width:100%;height:100%;object-fit:cover}
       @media(min-width:701px){.main-nav{gap:clamp(10px,1.5vw,24px)}.main-nav a{white-space:nowrap}}
       @media(min-width:701px) and (max-width:950px){.main-nav{font-size:12px;gap:10px}.main-nav .nav-contact{padding:8px}.header-row{gap:10px}}
-      @media(max-width:1000px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      .gallery-lightbox{padding:0;border:0;border-radius:10px;background:transparent;overflow:visible;max-width:90vw;max-height:85vh}
+      .gallery-lightbox::backdrop{background:rgba(15,25,40,.75)}
+      .gallery-lightbox img{display:block;width:auto;height:auto;max-width:min(800px,88vw);max-height:78vh;object-fit:contain;border-radius:8px}
+      .gallery-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:#143e66;font-size:26px;cursor:pointer;line-height:1}
+      .gallery-photo:focus-visible,.gallery-close:focus-visible{outline:3px solid #397ab5;outline-offset:3px}
       @media(max-width:700px){.gallery{padding:36px 0}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
     </style>
     <div class="container">
       <h2 id="gallery-title" class="eyebrow" style="font-family:inherit;letter-spacing:.13em"><span class="eyebrow-rule"></span> 05 / GALLERIA</h2>
       <div class="gallery-grid">
-        {{ range readDir "static/images/gallery" }}
-          {{ if and (not .IsDir) (in (slice ".jpg" ".jpeg" ".png" ".webp" ".avif") (lower (path.Ext .Name))) }}
-            {{ $url := printf "images/gallery/%s" .Name | relURL }}
-            <a class="gallery-photo" href="{{ $url }}" target="_blank" rel="noopener" aria-label="Apri fotografia {{ .Name }}"><img src="{{ $url }}" alt="Fotografia delle attività di orientamento" loading="lazy" decoding="async"></a>
-          {{ end }}
+        {{ range slice "cyber-challenge.jpg" "dottorato-2026.jpg" "game-dev.jpg" "open-day-taranto.jpg" }}
+          {{ $url := printf "images/gallery/%s" . | relURL }}
+          <button type="button" class="gallery-photo" aria-label="Ingrandisci fotografia"><img src="{{ $url }}" alt="Fotografia delle attività di orientamento" loading="lazy" decoding="async"></button>
         {{ end }}
       </div>
+      <dialog class="gallery-lightbox" aria-label="Fotografia ingrandita">
+        <button class="gallery-close" type="button" aria-label="Chiudi fotografia">×</button>
+        <img alt="">
+      </dialog>
+      <script>
+        (() => {
+          const gallery = document.getElementById('galleria');
+          const dialog = gallery.querySelector('dialog');
+          const preview = dialog.querySelector('img');
+          const close = dialog.querySelector('button');
+          gallery.querySelectorAll('.gallery-photo').forEach(button => {
+            button.addEventListener('click', () => {
+              const photo = button.querySelector('img');
+              preview.src = photo.src;
+              preview.alt = photo.alt;
+              dialog.showModal();
+            });
+          });
+          close.addEventListener('click', () => dialog.close());
+          dialog.addEventListener('click', event => {
+            if (event.target === dialog) dialog.close();
+          });
+        })();
+      </script>
     </div>
   </section>
   <section id="contatti" class="section contact"><div class="container contact-grid"><div><p class="eyebrow light"><span class="eyebrow-rule"></span> 06 / CONTATTI</p><h2>Costruiamo insieme<br><em>un'esperienza.</em></h2><p>Per organizzare attività di orientamento con la tua scuola, contatta il referente dipartimentale. Per richiedere un colloquio individuale online, contatta il referente amministrativo. Le modalità e gli appuntamenti saranno concordati in base alle disponibilità.</p></div><div class="contact-panel"><div class="contact-person"><span class="contact-label">REFERENTE DIPARTIMENTALE PER L'ORIENTAMENTO</span><h3>{{ site.Params.contactName }}</h3><a class="contact-mail" href="mailto:{{ site.Params.contactEmail }}">{{ site.Params.contactEmail }}</a></div><div class="contact-person"><span class="contact-label">REFERENTE AMMINISTRATIVO</span><h3>Barbara Lupelli</h3><a class="contact-mail" href="mailto:barbara.lupelli@uniba.it">barbara.lupelli@uniba.it</a></div><div class="contact-tip">Per le attività scolastiche, indica istituto, classe, numero indicativo di partecipanti e iniziativa di interesse. Per lo sportello online, scrivi al referente amministrativo e specifica che desideri un colloquio individuale.</div></div></div></section>
