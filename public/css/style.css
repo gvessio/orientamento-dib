@@ -50,3 +50,12 @@ body{font-size:18px;line-height:1.65}
 .contact-person .contact-mail:hover{text-decoration-color:#fff}
 .footer-bottom{justify-content:flex-end}
 @media(max-width:700px){.contact-person h3{font-size:28px}.contact-person .contact-mail{font-size:17px}}
+
+/* Contact panel: use the site's pale palette */
+.contact-panel{background:var(--pale);color:var(--navy);border-color:var(--border)}
+.contact-label{color:var(--blue)}
+.contact-panel h3,.contact-person h3{color:var(--navy)}
+.contact-mail,.contact-person .contact-mail{color:var(--blue);text-decoration-color:var(--blue)}
+.contact-person .contact-mail:hover{color:var(--navy);text-decoration-color:var(--navy)}
+.contact-tip{color:var(--muted);border-color:#bfd8e2}
+.contact-person + .contact-person{border-color:#bfd8e2}
